@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-empowered Business Analysis — From Asking for Data to Empowering Better Business Decisions</title>
+<style>
+  :root{
+    --red:#D80024; --red-d:#AE001C; --red-l:#FBEAED;
+    --ink:#1F2A37; --grey:#5B6B7B; --muted:#8A97A5;
+    --line:#E3E8EE; --bg:#FFFFFF; --soft:#F4F6F9; --greybg:#EEF0F3;
+    --green:#1B8A3F; --green-l:#E7F4EB;
+    --amber:#C0740A; --amber-l:#FCF0DE;
+    --blue:#2F6FED; --blue-l:#ECF2FF;
+    --teal:#0F8880; --teal-l:#E4F7F5;
+    --g:#6B7785;
+    --shadow:0 1px 2px rgba(31,42,55,.05),0 4px 14px rgba(31,42,55,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    color:var(--ink); background:var(--bg); font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bar{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line);}
+  .bar-inner{max-width:1320px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:14px; height:54px;}
+  .brand{display:flex; align-items:center; gap:9px; white-space:nowrap; text-decoration:none; color:var(--ink);}
+  .brand-mark{width:9px; height:9px; background:var(--red); border-radius:1px;}
+  .brand span{font-weight:800; font-size:13px; letter-spacing:.2px;}
+  .brand small{color:var(--grey); font-weight:500; font-size:10px;}
+  .nav{display:flex; gap:1px; flex:1; justify-content:flex-end; min-width:0; overflow-x:auto; scrollbar-width:none;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{text-decoration:none; color:var(--g); font-size:11.5px; font-weight:600; padding:6px 7px; border-radius:6px; white-space:nowrap; transition:color .15s, background .15s;}
+  .nav a .n{color:var(--muted); margin-right:2px; font-size:9.5px;}
+  .nav a:hover{color:var(--ink); background:var(--soft);}
+  .nav a.active{color:var(--red); background:var(--red-l);}
+  .progress{height:2px; background:var(--red); width:0%; position:absolute; bottom:-1px; left:0;}
+
+  main{max-width:1320px; margin:0 auto; padding:0 24px;}
+  section{scroll-margin-top:66px; padding:60px 0 14px;}
+  .kicker{font-size:11px; font-weight:800; letter-spacing:1.6px; color:var(--red); text-transform:uppercase; margin-bottom:8px;}
+  .h2{font-size:26px; font-weight:800; letter-spacing:.2px; line-height:1.28; margin-bottom:6px;}
+  .h2 .red{color:var(--red);}
+  .sub{font-size:14px; color:var(--grey); max-width:980px; margin-bottom:18px;}
+
+  .takeaway{border-left:4px solid var(--red); background:var(--red-l); border-radius:0 8px 8px 0; padding:13px 18px; font-size:15.5px; font-weight:700; margin:2px 0 24px; line-height:1.45;}
+  .takeaway .x{display:block; font-size:10.5px; font-weight:700; letter-spacing:1px; color:var(--red); margin-bottom:3px;}
+  .takeaway .c{display:block; margin-top:4px; font-size:12.5px; font-weight:500; color:var(--grey);}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow);}
+  .grid{display:grid; gap:16px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+
+  .chip{display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; margin:3px 4px 3px 0; white-space:nowrap;}
+  .chip.g{background:var(--green-l); color:var(--green); border:1px solid rgba(27,138,63,.3);}
+  .chip.y{background:var(--amber-l); color:var(--amber); border:1px solid rgba(192,116,10,.3);}
+  .chip.r{background:var(--red-l); color:var(--red-d); border:1px solid rgba(216,0,36,.3);}
+  .chip.b{background:var(--blue-l); color:var(--blue); border:1px solid rgba(47,111,237,.3);}
+  .chip.t{background:var(--teal-l); color:var(--teal); border:1px solid rgba(15,136,128,.3);}
+  .chip.gy{background:var(--greybg); color:var(--g); border:1px solid var(--line);}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; flex:none;}
+  .dot.g{background:var(--green);} .dot.y{background:var(--amber);} .dot.r{background:var(--red);}
+  .dot.b{background:var(--blue);} .dot.t{background:var(--teal);} .dot.gy{background:var(--g);}
+
+  /* hero */
+  .hero{padding:96px 0 20px;}
+  .hero .kicker{margin-bottom:14px;}
+  .hero h1{font-size:37px; font-weight:800; line-height:1.25; letter-spacing:.2px; max-width:1060px;}
+  .hero h1 .red{color:var(--red);}
+  .hero .cn{font-size:15px; color:var(--grey); max-width:980px; margin:12px 0 26px; line-height:1.7;}
+  .nshift{display:flex; align-items:center; gap:18px; flex-wrap:wrap; border:1px solid var(--line); background:var(--soft); border-radius:10px; padding:16px 20px; margin-bottom:20px;}
+  .nshift .f{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.5px;}
+  .nshift .f b{display:block; color:var(--g); font-size:15px; margin-top:2px;}
+  .nshift .ar{font-size:26px; color:var(--red); font-weight:900;}
+  .nshift .t{font-size:12px; font-weight:800; color:var(--red); letter-spacing:.5px;}
+  .nshift .t b{display:block; color:var(--ink); font-size:15.5px; margin-top:2px; line-height:1.4;}
+  .heromsg{margin-top:20px; background:var(--ink); color:#fff; border-radius:10px; padding:18px 22px;}
+  .heromsg .tag{font-size:10px; font-weight:800; letter-spacing:1.5px; color:#9DB0C3;}
+  .heromsg .t{font-size:16.5px; font-weight:800; line-height:1.5; margin-top:6px;}
+  .heromsg .t .red{color:#FF5C74;}
+  .heromsg .c{font-size:13px; color:#B9C5D2; margin-top:8px;}
+  .hier{margin-top:20px; border:1px solid var(--line); border-radius:10px; padding:16px 20px; background:#fff;}
+  .hier .top{font-size:13px; font-weight:800; color:var(--red);}
+  .hier .tree{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .hier .tree .ln{position:relative; padding-left:12px;}
+  .hier .tree .ln:before{content:'└ '; color:var(--line); position:absolute; left:-2px; top:0;}
+
+  /* today vs future */
+  .tcol{padding:20px 22px;}
+  .tcol .hd{font-size:12px; font-weight:800; letter-spacing:1px; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .tcol.gy .hd{color:var(--g);} .tcol.b .hd{color:var(--blue);} .tcol.r .hd{color:var(--red);}
+  .tcol ul{margin:0; padding:0; list-style:none;}
+  .tcol ul li{display:flex; gap:8px; padding:6px 0; font-size:13px; align-items:flex-start;}
+  .tcol ul li::before{content:''; width:6px; height:6px; border-radius:50%; flex:none; margin-top:7px;}
+  .tcol.gy ul li::before{background:var(--g);}
+  .tcol.b ul li::before{background:var(--blue);}
+  .swo{display:block; border-top:1px dashed var(--line); margin:14px 0 8px; padding-top:10px;}
+  .swo b{color:var(--red);}
+
+  /* chain for future vision */
+  .fchain{display:flex; flex-direction:column; gap:4px;}
+  .fchain .st{display:flex; align-items:center; gap:10px;}
+  .fchain .c{flex:1; border:1px solid var(--line); border-radius:8px; background:var(--soft); padding:8px 12px; font-size:12.5px;}
+  .fchain .c b{display:block; font-size:13px;}
+  .fchain .c small{color:var(--grey);}
+  .fchain .dn{color:var(--muted); text-align:center; font-size:11px; font-weight:700;}
+
+  /* scope 3-col */
+  .scope-card{padding:18px 20px;}
+  .scope-card .hd{font-size:11.5px; font-weight:800; letter-spacing:1px; margin-bottom:10px; color:var(--g); display:flex; align-items:center; gap:8px;}
+  .scope-card .grp{margin-bottom:10px;}
+  .scope-card .grp .gl{font-size:11px; font-weight:800; color:var(--ink); margin-bottom:4px;}
+  .scope-card .grp .gl span{color:var(--red); font-weight:800;}
+  .scen-row{display:flex; align-items:flex-start; gap:10px; padding:7px 0; border-top:1px dashed var(--line);}
+  .scen-row:first-of-type{border-top:none;}
+  .scen-row .tag{font-size:11px; font-weight:800; letter-spacing:.5px; color:#fff; border-radius:6px; padding:4px 9px; flex:none; min-width:76px; text-align:center;}
+  .scen-row .ex{font-size:12.5px; color:var(--ink); line-height:1.5;}
+  .val-row{display:flex; flex-direction:column; padding:9px 0; border-top:1px dashed var(--line);}
+  .val-row:first-of-type{border-top:none;}
+  .val-row b{font-size:12.5px; font-weight:800;}
+  .val-row span{font-size:11.5px; color:var(--grey);}
+
+  /* scenarios spectrum */
+  .spec{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin:6px 0 4px;}
+  .spec .s{border:1px solid var(--line); border-radius:9px; background:#fff; box-shadow:var(--shadow); padding:11px 15px; text-align:center;}
+  .spec .s b{display:block; font-size:13px; font-weight:800;}
+  .spec .s small{color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.3px;}
+  .spec .ar{color:var(--red); font-weight:900; font-size:15px;}
+  .enter-note{margin:14px 0; font-size:13px; color:var(--ink); background:var(--teal-l); border-left:4px solid var(--teal); border-radius:0 8px 8px 0; padding:11px 16px;}
+  .enter-note b{color:var(--teal);}
+  .dim-cont{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px;}
+  .dim-cont .cap{border:1px solid var(--line); border-radius:7px; background:var(--greybg); font-size:12px; font-weight:700; color:var(--ink); padding:7px 13px;}
+  .dim-cont .arr{color:var(--red); font-weight:900;}
+
+  /* proved tiers */
+  .tier{border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; box-shadow:var(--shadow); display:flex; flex-direction:column;}
+  .tier .hd{padding:13px 16px; color:#fff; font-size:12.5px; font-weight:800; letter-spacing:.4px;}
+  .tier .hd small{display:block; font-weight:600; font-size:10.5px; opacity:.9; margin-top:1px;}
+  .tier.g .hd{background:var(--green);} .tier.y .hd{background:var(--amber);} .tier.r .hd{background:var(--red);}
+  .tier .bd{padding:14px 16px;}
+  .tier .ex{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:12px; color:var(--g);}
+  .tier .ex b{color:var(--ink);}
+  .tier .con{margin-top:10px; font-size:12.5px; font-weight:700;}
+
+  details.acc{border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:var(--shadow); margin-top:14px; overflow:hidden;}
+  details.acc summary{cursor:pointer; list-style:none; padding:15px 20px; font-size:14.5px; font-weight:800; display:flex; justify-content:space-between; align-items:center; gap:12px; user-select:none;}
+  details.acc summary::-webkit-details-marker{display:none;}
+  details.acc summary .plus{color:var(--red); font-weight:900; font-size:16px; transition:transform .2s;}
+  details.acc[open] summary .plus{transform:rotate(45deg);}
+  details.acc .body{padding:4px 20px 18px;}
+
+  /* findings */
+  details.find{border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:var(--shadow); margin-bottom:11px; overflow:hidden;}
+  details.find summary{cursor:pointer; list-style:none; padding:13px 18px; display:flex; gap:13px; align-items:center; user-select:none;}
+  details.find summary::-webkit-details-marker{display:none;}
+  details.find .fno{font-weight:800; font-size:12px; color:var(--red); flex:none; width:86px; letter-spacing:.4px;}
+  details.find .tt{flex:1; font-size:14.5px; font-weight:800;}
+  details.find .plus{color:var(--red); font-weight:900; font-size:16px; flex:none; transition:transform .2s;}
+  details.find[open] .plus{transform:rotate(45deg);}
+  details.find .body{padding:4px 18px 16px 18px; border-top:1px dashed var(--line); margin:0 18px 0; padding-top:12px; padding-left:0; padding-right:0;}
+  details.find .row{margin-bottom:10px;}
+  details.find .lbl{font-size:10px; font-weight:800; letter-spacing:1px; color:var(--muted); margin-bottom:4px;}
+  details.find p{font-size:13px; color:var(--ink); line-height:1.6;}
+  details.find ul{margin:2px 0; padding-left:18px; font-size:13px; line-height:1.65; color:var(--ink);}
+  details.find ul li{margin:2px 0;}
+  .pipe{display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:6px;}
+  .pipe .p{font-size:11px; font-weight:600; border:1px solid var(--line); background:var(--soft); border-radius:6px; padding:6px 9px;}
+  .pipe .p.hi{background:var(--red-l); border-color:rgba(216,0,36,.4); color:var(--red-d); font-weight:800;}
+  .pipe .ar{color:var(--red); font-weight:900; font-size:12px;}
+
+  /* ownership table */
+  .tbl-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:var(--shadow);}
+  table.own{width:100%; border-collapse:collapse; min-width:860px;}
+  table.own th{background:var(--ink); color:#fff; text-align:left; padding:11px 14px; font-size:12px; font-weight:700; letter-spacing:.3px;}
+  table.own td{padding:11px 14px; border-top:1px solid var(--line); font-size:12.5px; vertical-align:top;}
+  table.own tr:nth-child(even) td{background:var(--soft);}
+  table.own td .o{display:inline-block; margin:2px 3px 2px 0; font-size:11px; font-weight:700;}
+  .coreline{border-left:4px solid var(--red); background:var(--red-l); border-radius:0 10px 10px 0; padding:14px 18px; margin-top:20px;}
+  .coreline .l{font-size:15px; font-weight:800;}
+  .coreline .c{font-size:13px; color:var(--ink); margin-top:3px;}
+
+  /* improve old vs new */
+  .ba{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ba-col{border-radius:10px; border:1px solid var(--line); background:#fff; box-shadow:var(--shadow); padding:18px 18px 16px;}
+  .ba-col .t{font-size:12px; font-weight:800; letter-spacing:.6px; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .ba-col.lo .t{color:var(--red-d);} .ba-col.hi .t{color:var(--blue);}
+  .step{display:flex; align-items:center; gap:8px;}
+  .step .n{font-size:9.5px; font-weight:800; color:var(--muted); width:13px;}
+  .step .c{flex:1; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:12.5px; background:var(--soft);}
+  .ba-col.lo .step .c{background:#fff;}
+  .step .dn{color:var(--muted); text-align:center; font-size:11px; line-height:1; padding:1px 0 2px; font-weight:700;}
+  .flag{display:inline-flex; align-items:center; gap:7px; margin-top:12px; font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:8px;}
+  .flag.lo{background:var(--red-l); color:var(--red-d);} .flag.hi{background:var(--blue-l); color:var(--blue);}
+  .transf{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px;}
+  .tr{border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:var(--shadow); padding:14px 16px;}
+  .tr .no{font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.5px;}
+  .tr .from{border-left:3px solid var(--red); background:var(--red-l); border-radius:0 6px 6px 0; padding:8px 11px; margin-top:7px; font-size:12.5px;}
+  .tr .from .l{font-size:9.5px; font-weight:800; color:var(--red-d); letter-spacing:1px;}
+  .tr .to{border-left:3px solid var(--blue); background:var(--blue-l); border-radius:0 6px 6px 0; padding:8px 11px; margin-top:7px; font-size:12.5px;}
+  .tr .to .l{font-size:9.5px; font-weight:800; color:var(--blue); letter-spacing:1px;}
+
+  /* maturity staircase */
+  .mat{display:grid; grid-template-columns:190px 1fr auto; gap:12px; align-items:center; margin-top:6px;}
+  .mat .lv{background:var(--ink); color:#fff; border-radius:8px 0 0 8px; padding:11px 14px; font-size:13px; font-weight:800; display:flex; flex-direction:column;}
+  .mat .lv small{font-size:9.5px; color:#AEB9C6; font-weight:600;}
+  .mat .caps{background:var(--soft); border:1px solid var(--line); border-left:none; border-radius:0 8px 8px 0; padding:10px 14px;}
+  .mat .st{font-size:11px; font-weight:800; border-radius:6px; padding:6px 10px; white-space:nowrap; text-align:center;}
+  .st.g{background:var(--green-l); color:var(--green);} .st.y{background:var(--amber-l); color:var(--amber);}
+  .st.r{background:var(--red-l); color:var(--red-d);} .st.gy{background:var(--greybg); color:var(--g);}
+  .matline{margin-top:16px; background:var(--ink); border-radius:10px; color:#fff; padding:14px 20px; font-size:14.5px; font-weight:700; line-height:1.5;}
+  .matline .red{color:#FF5C74;}
+
+  /* response blocks */
+  .blocks{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .blocks .b{border:1px solid var(--blue); background:var(--blue-l); color:var(--blue); border-radius:8px; padding:9px 13px; font-size:12.5px; font-weight:800;}
+  .blocks .b small{display:block; font-size:10px; font-weight:600; opacity:.9;}
+  .scgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px;}
+  .scbox{border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:var(--shadow); padding:14px 16px;}
+  .scbox h5{font-size:12px; font-weight:800; letter-spacing:.4px; margin-bottom:8px;}
+  .scbox h5 i{font-weight:600; font-style:normal; color:var(--muted); font-size:10.5px; letter-spacing:0;}
+  .scbox .pipe{margin-top:2px;}
+
+  /* guardrail zones */
+  .zones{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .zone{border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; box-shadow:var(--shadow);}
+  .zone .hd{padding:12px 16px; color:#fff; font-size:13px; font-weight:800;}
+  .zone.g .hd{background:var(--green);} .zone.y .hd{background:var(--amber);} .zone.r .hd{background:var(--red);}
+  .zone .bd{padding:13px 16px;}
+  .zone p{margin:6px 0; font-size:12.5px; line-height:1.55;}
+
+  /* grounding */
+  .gtwo{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .gpane{border:1px solid var(--line); border-radius:10px; padding:18px 20px; background:#fff; box-shadow:var(--shadow);}
+  .gpane.b{border-top:4px solid var(--blue);} .gpane.y{border-top:4px solid var(--amber);}
+  .gpane h4{font-size:14px; font-weight:800; margin-bottom:2px;}
+  .gpane.b h4{color:var(--blue);} .gpane.y h4{color:var(--amber);}
+  .gpane .wh{font-size:11.5px; color:var(--muted); margin-bottom:11px;}
+  .eq{margin-top:16px; border:1px solid var(--line); border-radius:10px; background:var(--soft); padding:16px 20px;}
+  .eq .l{font-size:11px; font-weight:800; letter-spacing:1px; color:var(--red); margin-bottom:10px;}
+  .eqrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .eqrow .t{font-size:13.5px; font-weight:800;}
+  .eqrow .ar{color:var(--red); font-weight:900; font-size:17px;}
+  .examp{margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .examp .e{border:1px solid var(--line); border-radius:8px; background:#fff; padding:12px 14px; font-size:12.5px; line-height:1.5;}
+  .examp .e b{display:block; font-size:10px; letter-spacing:.5px; margin-bottom:4px;}
+  .examp .e.i b{color:var(--blue);} .examp .e.o b{color:var(--amber);} .examp .e.r b{color:var(--red);}
+  .examp .e.r{background:var(--red-l); border-color:rgba(216,0,36,.35);}
+
+  /* foundation layers */
+  .lay{display:grid; grid-template-columns:1fr; gap:8px; max-width:1000px;}
+  .lay .row{display:flex; align-items:center; gap:0;}
+  .lay .name{flex:none; width:190px; font-size:12.5px; font-weight:800; color:#fff; border-radius:8px 0 0 8px; padding:11px 14px; line-height:1.4;}
+  .lay .chips{flex:1; border:1px solid var(--line); border-left:none; background:var(--soft); border-radius:0 8px 8px 0; padding:9px 13px;}
+  .l1 .name{background:var(--teal);} .l2 .name{background:var(--blue);} .l3 .name{background:var(--amber);}
+  .l4 .name{background:var(--ink);} .l5 .name{background:var(--g);}
+  .gox{max-width:1000px; margin-top:10px;}
+  .gox .row{display:flex; align-items:center;}
+  .gox .name{flex:none; width:190px; background:var(--red); color:#fff; border-radius:8px; padding:11px 14px; font-size:12.5px; font-weight:800;}
+  .gox .chips{flex:1; border:1px solid rgba(216,0,36,.3); border-left:none; background:var(--red-l); border-radius:0 8px 8px 0; padding:9px 13px;}
+  .fnote{margin-top:16px; border-left:4px solid var(--teal); background:var(--teal-l); border-radius:0 10px 10px 0; padding:12px 16px; font-size:13px; max-width:1000px;}
+  .fnote b{color:var(--teal);}
+
+  /* roadmap */
+  .r4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .ph{border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; box-shadow:var(--shadow); display:flex; flex-direction:column;}
+  .ph .hd{padding:13px 15px; color:#fff;}
+  .ph .hd .no{font-size:9.5px; font-weight:800; letter-spacing:1.2px; opacity:.85;}
+  .ph .hd h3{font-size:14px; font-weight:800; margin-top:3px; line-height:1.3;}
+  .ph .hd h3 small{display:block; font-weight:600; font-size:10.5px; opacity:.9;}
+  .ph.p0 .hd{background:var(--g);} .ph.p1 .hd{background:var(--red);} .ph.p2 .hd{background:var(--blue);} .ph.p3 .hd{background:var(--ink);}
+  .ph .bd{padding:15px 16px;}
+  .ph .obj{font-size:12px; font-weight:700; margin-bottom:9px;}
+  .ph .lbl{font-size:10px; font-weight:800; letter-spacing:.6px; color:var(--grey); margin-bottom:5px; margin-top:9px;}
+  .ph .out{margin-top:11px; border-top:1px dashed var(--line); padding-top:9px; font-size:12.5px; font-weight:700;}
+  .rarrow{display:flex; justify-content:center; margin:6px 0 -2px; color:var(--red); font-weight:900; font-size:18px;}
+
+  /* decision */
+  .decision{padding:66px 0 26px; text-align:center;}
+  .decision h2{font-size:29px; font-weight:800; line-height:1.35; max-width:980px; margin:0 auto 8px;}
+  .decision h2 .red{color:var(--red);}
+  .recs{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; text-align:left;}
+  .rec{border:1px solid var(--line); border-radius:10px; background:#fff; box-shadow:var(--shadow); padding:16px 18px;}
+  .rec .no{font-size:10px; font-weight:800; color:var(--red); letter-spacing:.5px;}
+  .rec h4{font-size:14.5px; font-weight:800; margin:5px 0 7px;}
+  .rec p{font-size:12.5px; color:var(--g); line-height:1.6;}
+  .prio{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; text-align:left;}
+  .prio .box{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff; box-shadow:var(--shadow);}
+  .prio .box.b0{border-top:4px solid var(--red);} .prio .box.b1{border-top:4px solid var(--amber);} .prio .box.b2{border-top:4px solid var(--g);}
+  .prio .box b{font-size:13px; font-weight:800;}
+  .prio .box p{font-size:12px; color:var(--g); margin-top:6px; line-height:1.55;}
+  .final{margin-top:26px; background:var(--ink); color:#fff; border-radius:12px; padding:24px 28px; text-align:center;}
+  .final .t{font-size:19px; font-weight:800; line-height:1.5;}
+  .final .t .red{color:#FF5C74;}
+  .final .c{font-size:13.5px; color:#B9C5D2; margin-top:10px;}
+  .punch{margin:26px auto 0; max-width:1060px; background:var(--red-l); border-left:4px solid var(--red); border-radius:0 10px 10px 0; padding:18px 22px; text-align:left;}
+  .punch p{font-size:14px; line-height:1.8;}
+  .punch b{color:var(--red-d);}
+  .punch .c{font-size:12.5px; color:var(--g); line-height:1.7; margin-top:8px;}
+
+  footer{border-top:1px solid var(--line); margin-top:46px; padding:22px 0 38px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  @media (max-width:1080px){
+    .g3,.zones,.r4,.prio,.examp{grid-template-columns:1fr 1fr;}
+    .ba,.gtwo,.transf,.scgrid,.g2{grid-template-columns:1fr 1fr;}
+    .recs{grid-template-columns:1fr;}
+    .mat{grid-template-columns:150px 1fr;}
+    .mat .st{grid-column:2;}
+    .hero h1{font-size:29px;}
+    .lay .chips{overflow-x:auto;}
+  }
+  @media (max-width:760px){
+    main{padding:0 16px;}
+    .g3,.zones,.r4,.prio,.examp,.ba,.gtwo,.transf,.scgrid,.g2,.recs{grid-template-columns:1fr;}
+    .nav{justify-content:flex-start;}
+    .hero h1{font-size:23px;}
+    .h2{font-size:21px;}
+    .mat{grid-template-columns:1fr;}
+    .mat .lv{border-radius:8px;}
+    .mat .caps{border-left:1px solid var(--line); border-radius:0 0 8px 8px;}
+    .mat .st{grid-column:1;}
+    .lay .name,.gox .name{width:100%; border-radius:8px;}
+    .lay .chips,.gox .chips{border:1px solid var(--line); border-top:none; border-radius:0 0 8px 8px;}
+    .nshift .ar{transform:rotate(90deg);}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#hero"><span class="brand-mark"></span><span>AI-EMPOWERED&nbsp;BUSINESS&nbsp;ANALYSIS</span></a>
+    <nav class="nav" id="nav">
+      <a href="#hero" class="active"><span class="n">01</span>WHY</a>
+      <a href="#scope"><span class="n">02</span>SCOPE</a>
+      <a href="#scenarios"><span class="n">03</span>SCENARIOS</a>
+      <a href="#proved"><span class="n">04</span>PROVED</a>
+      <a href="#found"><span class="n">05</span>FOUND</a>
+      <a href="#diagnosis"><span class="n">06</span>FAILED</a>
+      <a href="#improve"><span class="n">07</span>IMPROVE</a>
+      <a href="#maturity"><span class="n">08</span>MATURITY</a>
+      <a href="#response"><span class="n">09</span>RESPONSE</a>
+      <a href="#guardrails"><span class="n">10</span>GUARDRAILS</a>
+      <a href="#grounding"><span class="n">11</span>GROUNDING</a>
+      <a href="#foundation"><span class="n">12</span>FOUNDATION</a>
+      <a href="#roadmap"><span class="n">13</span>ROADMAP</a>
+      <a href="#decision"><span class="n">14</span>DECISION</a>
+    </nav>
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ HERO / 01 WHY ============ -->
+<section class="hero" id="hero">
+  <div class="kicker">AI-EMPOWERED BUSINESS ANALYSIS · EXECUTIVE STORY · 汇报材料</div>
+  <h1>From Asking for Data to<br><span class="red">Empowering Better Business Decisions</span></h1>
+  <p class="cn">从“问数据”到“用数据做更好的业务决策” ·  AI-empowered Business Analysis 让业务用户用自然语言与 AI，在检索数据的基础上走向分析、解释、预测、建议，最终支持业务行动。</p>
+
+  <div class="nshift reveal">
+    <div class="f">FROM · 不再是<span><b>Can AI answer business questions?</b></span></div>
+    <span class="ar">→</span>
+    <div class="t">TO · 而是要证明<span><b>How can AI empower business users to move from asking for data to making better business decisions?</b></span></div>
+  </div>
+
+  <div class="heromsg reveal">
+    <div class="tag">HERO STATEMENT</div>
+    <div class="t">The POC proves that AI can <span class="red">unlock business data</span>.<br>
+    The next challenge is to build the capabilities required to turn answers into <span class="red">trusted, repeatable and scalable business analysis</span>.</div>
+    <div class="c">本次 POC 已初步证明 AI 可以降低业务用户获取和分析数据的门槛。但从“能够回答”走向“可信赖、可复用、可规模化的业务分析能力”，需要逐步补齐 Data、Semantic、AI Platform、Reliability、Governance 等企业级能力。</div>
+  </div>
+
+  <div class="hier reveal">
+    <div class="top">AI-EMPOWERED BUSINESS ANALYSIS · 能力全景</div>
+    <div class="tree">
+      <span class="chip r">AI Q&amp;A / Conversational Query · 对话式查询</span>
+      <span class="chip b">Data Exploration · 数据探索</span>
+      <span class="chip b">Business Analysis · 业务分析</span>
+      <span class="chip t">Explanation / Attribution · 解释归因</span>
+      <span class="chip t">Prediction · 预测</span>
+      <span class="chip y">Recommendation · 建议</span>
+      <span class="chip gy">Future Action / Automation · 行动与自动化</span>
+    </div>
+    <div style="margin-top:8px; font-size:12px; color:var(--muted);">Prediction 不是独立的核心能力，它是多个业务分析场景之一。</div>
+  </div>
+</section>
+
+<!-- ============ 01 WHY THIS POC ============ -->
+<section id="why">
+  <div class="kicker">SECTION 01 · WHY THIS POC</div>
+  <h2 class="h2">Why AI-empowered Business Analysis?</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>The goal is not to replace BI with a chatbot. 目标不是用聊天机器人取代 BI，而是为业务用户创造一种更自然、更智能的数据工作方式。</div>
+
+  <div class="grid g2">
+    <div class="card tcol gy reveal">
+      <div class="hd"><span class="dot gy"></span>TODAY · 业务用户今天的负担</div>
+      <ul>
+        <li>Know where the data is · 要知道数据在哪里</li>
+        <li>Understand data structures · 要理解数据结构</li>
+        <li>Know the right KPI definition · 要懂正确的 KPI 定义</li>
+        <li>Use BI dashboards · 要学会用 BI 看板</li>
+        <li>Ask analysts for support · 要求助分析师</li>
+        <li>Wait for reports · 要等报告</li>
+        <li>Manually compare different data cuts · 要手工对比不同数据切片</li>
+        <li>Interpret results themselves · 要自己解读结果</li>
+      </ul>
+      <span class="swo">Traditional analytics 擅长回答 <b>“What has already been defined?”</b>（已经定义好的问题）</span>
+      <span>却不擅长回答 <b>“What do I want to understand right now?”</b>（此刻想理解的问题）</span>
+    </div>
+    <div class="card tcol b reveal">
+      <div class="hd"><span class="dot b"></span>FUTURE VISION · 未来的工作方式</div>
+      <div class="fchain">
+        <div class="st"><div class="c"><b>Business Question</b><small>业务问题</small></div></div>
+        <div class="st"><span class="dn">↓ AI understands context · 理解上下文</span></div>
+        <div class="st"><div class="c"><b>Retrieves relevant data</b><small>检索相关数据</small></div></div>
+        <div class="st"><span class="dn">↓</span></div>
+        <div class="st"><div class="c"><b>Performs analysis</b><small>进行分析</small></div></div>
+        <div class="st"><span class="dn">↓</span></div>
+        <div class="st"><div class="c"><b>Explains findings</b><small>解释发现</small></div></div>
+        <div class="st"><span class="dn">↓</span></div>
+        <div class="st"><div class="c"><b>Supports decisions</b><small>支持决策</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 SCOPE ============ -->
+<section id="scope">
+  <div class="kicker">SECTION 02 · WHAT WE SET OUT TO PROVE</div>
+  <h2 class="h2">POC Scope → Business Scenarios → Business Value</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>The POC is not designed to validate a chatbot. POC 不是要验证一个聊天机器人，而是探索 AI 能否成为业务用户与企业数据之间<b>新的分析接口</b>。</div>
+
+  <div class="grid g3">
+    <div class="card scope-card reveal">
+      <div class="hd"><span class="dot b"></span>POC SCOPE · 测试范围</div>
+      <div class="grp"><div class="gl"><span>1</span> Business Data · 业务数据</div>
+        <span class="chip gy">Sales</span><span class="chip gy">Product / Brand</span><span class="chip gy">Region / City</span>
+        <span class="chip gy">Customer / Order</span><span class="chip gy">Marketing / Promotion</span><span class="chip gy">Transaction</span></div>
+      <div class="grp"><div class="gl"><span>2</span> AI Interaction · 交互</div>
+        <span class="chip b">NL questions</span><span class="chip b">Follow-up</span><span class="chip b">Multi-turn</span>
+        <span class="chip b">Clarification</span><span class="chip b">Context</span></div>
+      <div class="grp"><div class="gl"><span>3</span> Business Analysis · 分析</div>
+        <span class="chip t">Retrieval</span><span class="chip t">Trend</span><span class="chip t">Ranking</span><span class="chip t">Comparison</span>
+        <span class="chip t">Segmentation</span><span class="chip t">Attribution</span><span class="chip t">Prediction</span><span class="chip t">Recommendation</span></div>
+      <div class="grp"><div class="gl"><span>4</span> Output · 输出</div>
+        <span class="chip gy">Tables</span><span class="chip gy">Charts</span><span class="chip gy">Narrative</span><span class="chip gy">Reports</span>
+        <span class="chip gy">Export</span><span class="chip gy">Follow-up exploration</span></div>
+    </div>
+
+    <div class="card scope-card reveal">
+      <div class="hd"><span class="dot t"></span>BUSINESS SCENARIOS · 业务场景分类</div>
+      <div class="scen-row"><span class="tag" style="background:var(--g);">MONITOR</span><span class="ex">What happened?<br>“How is Y26 sales performing so far?”</span></div>
+      <div class="scen-row"><span class="tag" style="background:var(--blue);">EXPLORE</span><span class="ex">What is happening and where?<br>“Which brands and cities are growing fastest?”</span></div>
+      <div class="scen-row"><span class="tag" style="background:var(--teal);">COMPARE</span><span class="ex">What is different?<br>“How did promotional orders compare with non-promotional orders?”</span></div>
+      <div class="scen-row"><span class="tag" style="background:var(--amber);">DIAGNOSE</span><span class="ex">Why did it happen?<br>“Why did sales decline in July?”</span></div>
+      <div class="scen-row"><span class="tag" style="background:var(--red);">PREDICT</span><span class="ex">What may happen next?<br>“Based on the current trend, what may happen in Q4?”</span></div>
+      <div class="scen-row"><span class="tag" style="background:var(--red-d);">RECOMMEND</span><span class="ex">What should we do?<br>“Which regions should receive more marketing investment?”</span></div>
+      <div class="scen-row"><span class="tag" style="background:var(--ink);">ACT · FUTURE</span><span class="ex">Can AI trigger or support the next action?</span></div>
+    </div>
+
+    <div class="card scope-card reveal">
+      <div class="hd"><span class="dot r"></span>BUSINESS VALUE · 业务价值</div>
+      <div class="val-row"><b>FASTER ACCESS · 更快获取</b><span>从“找数据”到“问问题”</span></div>
+      <div class="val-row"><b>FASTER ANALYSIS · 更快分析</b><span>从手工拼接报表到 AI 辅助分析</span></div>
+      <div class="val-row"><b>BETTER INSIGHT · 更好的洞察</b><span>从数字到解释与业务上下文</span></div>
+      <div class="val-row"><b>BETTER DECISION SUPPORT · 更好的决策支持</b><span>从看到结果到理解可能的行动</span></div>
+      <div class="val-row"><b>SCALABLE ANALYTICS · 可规模化的分析</b><span>从单份报告到可复用的 AI 分析能力</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 SCENARIOS ============ -->
+<section id="scenarios">
+  <div class="kicker">SECTION 03 · BUSINESS SCENARIO FRAMEWORK</div>
+  <h2 class="h2">AI-empowered Business Analysis Scenario Framework</h2>
+  <p class="sub">六个业务场景构成一个分析光谱——它不是强制的线性流程。</p>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>Business users may enter at any point depending on their question. 用户应根据自己的问题从任意环节进入，而不是必须走完一整条流水线。</div>
+
+  <div class="spec reveal">
+    <div class="s"><small>SCENE 01</small><b>MONITOR · 监控</b></div><span class="ar">→</span>
+    <div class="s"><small>SCENE 02</small><b>EXPLORE · 探索</b></div><span class="ar">→</span>
+    <div class="s"><small>SCENE 03</small><b>COMPARE · 对比</b></div><span class="ar">→</span>
+    <div class="s"><small>SCENE 04</small><b>DIAGNOSE · 诊断</b></div><span class="ar">→</span>
+    <div class="s"><small>SCENE 05</small><b>PREDICT · 预测</b></div><span class="ar">→</span>
+    <div class="s"><small>SCENE 06</small><b>RECOMMEND · 建议</b></div><span class="ar">→</span>
+    <div class="s"><small>SCENE 07</small><b>ACT · 行动（未来）</b></div>
+  </div>
+
+  <div class="enter-note"><b>可直接进入任意节点：</b>“Why did sales decline?” → Diagnose 直接诊断 · “What will happen next quarter?” → Predict 直接预测 · “What should we do?” → Recommend 直接建议</div>
+
+  <div style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:15px 18px; box-shadow:var(--shadow);">
+    <div style="font-size:12.5px; font-weight:800; color:var(--g);">场景层 ≠ AI 能力层 · Scenario layer and AI capability layer are related but not identical</div>
+    <div class="dim-cont">
+      <span class="chip gy">Understand 业务场景入口</span>
+      <div class="dim-cont" style="margin:0;">
+        <span class="chip b">Retrieve</span><span class="arr">→</span><span class="chip b">Analyze</span><span class="arr">→</span><span class="chip b">Explain</span><span class="arr">→</span><span class="chip b">Predict</span><span class="arr">→</span><span class="chip b">Recommend</span><span class="arr">→</span><span class="chip gy">Act</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 PROVED ============ -->
+<section id="proved">
+  <div class="kicker">SECTION 04 · WHAT WE PROVED</div>
+  <h2 class="h2">What the POC Has Already Proved</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>The POC has proven technical feasibility for basic AI-enabled analytics. It has <b>not yet proven</b> enterprise-scale analytical readiness.</div>
+
+  <div class="grid g2">
+    <div class="tier g reveal">
+      <div class="hd">PROVEN · 已验证<span>Natural Language → Data Retrieval</span></div>
+      <div class="bd">
+        对于相对清晰、结构化的问法，AI 可以完成：
+        <div style="margin-top:3px;">
+          <span class="chip g">Data retrieval</span><span class="chip g">Aggregation</span><span class="chip g">Ranking</span>
+          <span class="chip g">Filtering</span><span class="chip g">Basic multi-dimensional analysis</span><span class="chip g">Data export</span>
+        </div>
+        <div class="ex"><b>已验证示例：</b>Best-selling brands · Best-selling products · Sales by month · Sales by province · Brand / sub-brand analysis · ROI data retrieval</div>
+        <div class="con">Natural Language → SQL → Data Retrieval 基本可行。</div>
+      </div>
+    </div>
+    <div class="tier y reveal">
+      <div class="hd">PARTIALLY PROVEN · 部分验证<span>Conversational Interaction</span></div>
+      <div class="bd">
+        对话式交互可改善用户体验：
+        <div>
+          <span class="chip y">Follow-up questions</span><span class="chip y">Clarification</span>
+          <span class="chip y">Output adjustments</span><span class="chip y">Visualization</span>
+        </div>
+        <div class="ex"><b>边界：</b>这些能力<b>尚未被证明稳定、可复用、可规模化</b>。</div>
+        <div class="con">“能跑通” ≠ “能产品化”。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 FOUND ============ -->
+<section id="found">
+  <div class="kicker">SECTION 05 · WHAT WE FOUND</div>
+  <h2 class="h2">The POC Revealed More Than Answer Accuracy</h2>
+  <p class="sub">六条关键发现，全部来自真实业务问题。</p>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>大多数“失败”不是模型答错，而是暴露了澄清、语义、推理、完整性与稳定性等企业级能力缺口。</div>
+
+  <details class="find reveal">
+    <summary><span class="fno">FINDING 01</span><span class="tt">Clarification is inconsistent · 澄清不稳定</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="row"><div class="lbl">业务例子</div><p>“Show me the best-selling DTB product in 2025.”</p></div>
+      <div class="row"><div class="lbl">AI 可能需要澄清的问题</div>
+        <div class="pipe"><span class="p">Best-selling by sales value or quantity?</span><span class="ar">→</span><span class="p">Calendar year or fiscal year?</span><span class="ar">→</span><span class="p">Product / SKU / category level?</span></div>
+      </div>
+      <div class="row"><div class="lbl">问题</div><p>AI 有时会<b>猜测</b>而不是主动澄清。</p></div>
+    </div>
+  </details>
+
+  <details class="find reveal">
+    <summary><span class="fno">FINDING 02</span><span class="tt">Business semantics not consistently understood · 业务语义理解不一致</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="row"><div class="lbl">业务例子</div><p>品牌匹配使用 LIKE，导致错误的数据关联。</p></div>
+      <div class="row"><div class="lbl">问题</div><p>品牌名、子品牌与业务实体没有被<b>一致地解析到规范业务实体</b>（canonical business entity）。</p></div>
+    </div>
+  </details>
+
+  <details class="find reveal">
+    <summary><span class="fno">FINDING 03</span><span class="tt">Complex analysis is not the same as simple querying · 复杂分析 ≠ 简单查询</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="row"><div class="lbl">业务例子</div><p>“Did shipping vouchers improve conversion for low-AOV customers?”</p></div>
+      <div class="row"><div class="lbl">需要的推理链</div>
+        <div class="pipe"><span class="p">Define low-AOV customer</span><span class="ar">→</span><span class="p">Split voucher vs non-voucher</span><span class="ar">→</span><span class="p">Compare order volume</span><span class="ar">→</span><span class="p">Payment amount</span><span class="ar">→</span><span class="p">Purchase quantity</span><span class="ar">→</span><span class="p">AOV</span><span class="ar">→</span><span class="p hi">Interpret differences</span></div>
+      </div>
+      <div class="row"><div class="lbl">问题</div><p>即使单个数据查询正确，<b>分析框架仍可能不完整</b>。</p></div>
+    </div>
+  </details>
+
+  <details class="find reveal">
+    <summary><span class="fno">FINDING 04</span><span class="tt">Data-to-answer integrity is not guaranteed · 数据到答案的完整性不受保障</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="row"><div class="lbl">业务例子</div><p>SQL 返回 10 个月数据，但最终输出只展示了 8 个月。</p></div>
+      <div class="row"><div class="lbl">潜在断点</div>
+        <div class="pipe"><span class="p">Query</span><span class="ar">→</span><span class="p">Result processing</span><span class="ar">→</span><span class="p">Transformation</span><span class="ar">→</span><span class="p">Chart generation</span><span class="ar">→</span><span class="p hi">LLM summarization</span><span class="ar">→</span><span class="p hi">Output truncation</span><span class="ar">→</span><span class="p">Agent orchestration</span></div>
+      </div>
+      <div class="row"><div class="lbl">Takeaway</div><p><b>Accuracy ≠ Data-to-Answer Integrity.</b> 必须可追溯（Traceable）。</p></div>
+    </div>
+  </details>
+
+  <details class="find reveal">
+    <summary><span class="fno">FINDING 05</span><span class="tt">Accuracy does not equal stability · 准确 ≠ 稳定</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="row"><div class="lbl">业务例子</div><p>第 1 轮返回预期的图表，第 2 轮没有；或一次返回排名、另一次返回趋势。</p></div>
+      <div class="row"><div class="lbl">问题</div><p>AI 答案可能是<b>非确定性（non-deterministic）</b>的 — 企业级产品不可接受。</p></div>
+    </div>
+  </details>
+
+  <details class="find reveal">
+    <summary><span class="fno">FINDING 06</span><span class="tt">Case-specific optimization does not prove scalability · 个案优化不证明可规模化</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="row"><div class="lbl">当前循环</div>
+        <div class="pipe"><span class="p">New Question</span><span class="ar">→</span><span class="p hi">Wrong Answer</span><span class="ar">→</span><span class="p">Add Prompt / Rule</span><span class="ar">→</span><span class="p">Correct Answer</span><span class="ar">→</span><span class="p">Next Question</span><span class="ar">→</span><span class="p hi">Add Another Rule</span></div>
+      </div>
+      <div class="row"><div class="lbl">风险</div><p>“我们是在构建<b>可规模化的 AI 能力</b>，还是在训练一个回答<b>不断增长的测试用例列表</b>的 Agent？”</p></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 06 DIAGNOSIS / OWNERSHIP ============ -->
+<section id="diagnosis">
+  <div class="kicker">SECTION 06 · WHY IT FAILED</div>
+  <h2 class="h2">Not Every AI Failure Is a Model Failure</h2>
+  <p class="sub">每个 POC 失败都要落到真正的责任方：Model · AI Platform · Semantic · Data · Governance · UX。</p>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>Case-specific Prompt Tuning is NOT the same as Platform Capability. 个案式提示词调优 ≠ 平台能力。</div>
+
+  <div class="tbl-scroll reveal">
+    <table class="own">
+      <tr><th>POC 观察 · Observation</th><th>真实能力缺口 · Capability Gap</th><th>潜在根因 · Root Cause</th><th>责任方 · Ownership</th></tr>
+      <tr><td>“Best-selling” 指代歧义</td><td>Metric ambiguity · 指标歧义</td><td>指标语义未定义</td><td><span class="chip t">Semantic</span><span class="chip b">Clarification</span></td></tr>
+      <tr><td>Brand LIKE 匹配错误</td><td>Entity resolution · 实体解析</td><td>实体未映射到规范主数据</td><td><span class="chip t">Semantic</span><span class="chip gy">Master Data</span><span class="chip b">Query policy</span></td></tr>
+      <tr><td>SQL 10 个月 → 输出 8 个月</td><td>Data-to-answer integrity</td><td>端到端流程不可追溯</td><td><span class="chip b">AI Platform</span><span class="chip b">Traceability</span><span class="chip gy">UX</span></td></tr>
+      <tr><td>复杂归因分析不完整</td><td>Multi-step analytical reasoning</td><td>缺少可复用推理框架</td><td><span class="chip gy">Model</span><span class="chip b">AI Platform</span><span class="chip t">Semantic</span><span class="chip gy">Data</span></td></tr>
+      <tr><td>用户无法访问 HR 数据</td><td>Access control · 访问控制</td><td>权限未与企业权限体系集成</td><td><span class="chip r">Governance</span><span class="chip gy">Data access</span><span class="chip b">AI Platform</span></td></tr>
+      <tr><td>政治 / 超出业务范围问题</td><td>Response boundary · 回答边界</td><td>缺少范围策略</td><td><span class="chip r">Governance</span><span class="chip b">Guardrail</span></td></tr>
+      <tr><td>多次尝试图表不一致</td><td>Output non-determinism</td><td>输出未经校验</td><td><span class="chip b">AI Platform</span><span class="chip gy">UX</span><span class="chip y">Evaluation</span></td></tr>
+    </table>
+  </div>
+
+  <div class="coreline">
+    <div class="l">Case-specific Prompt Tuning is NOT the same as Platform Capability.</div>
+    <div class="c">个案式的提示词调优，不应成为弥补反复出现的能力差距的默认手段。</div>
+  </div>
+</section>
+
+<!-- ============ 07 IMPROVE ============ -->
+<section id="improve">
+  <div class="kicker">SECTION 07 · HOW WE IMPROVE</div>
+  <h2 class="h2">From Fixing Cases to Building Capabilities</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>从“为什么会这样”，转向“我们要建立什么可复用的能力”。</div>
+
+  <div class="ba">
+    <div class="ba-col lo reveal">
+      <div class="t"><span class="dot r"></span>OLD APPROACH · 旧方法：修 Case</div>
+      <div class="step"><span class="n">01</span><div class="c">Question 问题</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">02</span><div class="c">Failure 失败</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">03</span><div class="c">Add Rule 加一条规则</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">04</span><div class="c">Retest 复测</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">05</span><div class="c">Repeat 反复</div></div>
+      <div class="flag lo">积累的是越来越多的个案规则</div>
+    </div>
+    <div class="ba-col hi reveal">
+      <div class="t"><span class="dot b"></span>NEW APPROACH · 新方法：建 Capability</div>
+      <div class="step"><span class="n">01</span><div class="c">Failure Pattern 失败模式</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">02</span><div class="c">Identify Common Capability Gap 共性能力缺口</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">03</span><div class="c">Define Reusable Capability 定义可复用能力</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">04</span><div class="c">Implement Platform / Data / Semantic Solution 实施平台方案</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">05</span><div class="c">Define Policy 定义策略</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">06</span><div class="c">Automated Evaluation 自动化评估</div></div>
+      <div class="step"><span class="dn">↓</span></div>
+      <div class="step"><span class="n">07</span><div class="c">Validate Across Multiple Scenarios 跨场景验证</div></div>
+      <div class="flag hi">形成的是可复用、可评估的平台能力</div>
+    </div>
+  </div>
+
+  <div class="transf">
+    <div class="tr reveal"><div class="no">TRANSFORMATION 01</div>
+      <div class="from"><span class="l">FROM · 修 Case</span>“卖得最好”歧义 → 加一条 prompt 规则</div>
+      <div class="to"><span class="l">TO · 建 Capability</span>Metric Ambiguity Resolution Capability · 指标歧义消解能力</div>
+    </div>
+    <div class="tr reveal"><div class="no">TRANSFORMATION 02</div>
+      <div class="from"><span class="l">FROM</span>Brand LIKE 错误 → 告诉 Agent 别用 LIKE</div>
+      <div class="to"><span class="l">TO</span>Semantic Entity Resolution + Master Data Mapping + Query Policy</div>
+    </div>
+    <div class="tr reveal"><div class="no">TRANSFORMATION 03</div>
+      <div class="from"><span class="l">FROM</span>输出缺月份 → 让模型展示全部数据</div>
+      <div class="to"><span class="l">TO</span>Data-to-Answer Integrity + Execution Traceability</div>
+    </div>
+    <div class="tr reveal"><div class="no">TRANSFORMATION 04</div>
+      <div class="from"><span class="l">FROM</span>复杂分析 → 加一个分析模板</div>
+      <div class="to"><span class="l">TO</span>Reusable Analytical Reasoning Framework · 可复用分析推理框架</div>
+    </div>
+    <div class="tr reveal"><div class="no">TRANSFORMATION 05</div>
+      <div class="from"><span class="l">FROM</span>图表不稳定 → 调输出 prompt</div>
+      <div class="to"><span class="l">TO</span>Evaluation + Output Validation + Visualization Rules</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 MATURITY ============ -->
+<section id="maturity">
+  <div class="kicker">SECTION 08 · HOW AI-EMPOWERED BUSINESS ANALYSIS MATURES</div>
+  <h2 class="h2">How AI-empowered Business Analysis Matures · 五级成熟度阶梯</h2>
+  <p class="sub">这是评估当前状态、也是定义下一阶段建设的核心框架。</p>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>The next phase is not about jumping directly to Level 5. 下一阶段不是直接跳到 Level 5，而是系统性地回答 → 理解 → 分析 → 信任 → 规模化。</div>
+
+  <div class="mat reveal">
+    <div class="lv">LEVEL 1<span>ANSWER · 回答</span></div>
+    <div class="caps"><span class="chip gy">Natural language query</span><span class="chip gy">SQL generation</span><span class="chip gy">Data retrieval</span><span class="chip gy">Basic aggregation</span><span class="chip gy">Table / basic chart</span></div>
+    <div class="st g">POC 状态：基本已验证</div>
+  </div>
+  <div class="mat reveal">
+    <div class="lv">LEVEL 2<span>UNDERSTAND · 理解</span></div>
+    <div class="caps"><span class="chip b">Business glossary</span><span class="chip b">Metrics</span><span class="chip b">Dimensions</span><span class="chip b">Hierarchy</span><span class="chip b">Entity resolution</span><span class="chip b">Time definitions</span><span class="chip b">Clarification</span><span class="chip b">User context</span></div>
+    <div class="st y">POC 状态：部分验证 / 发现重大缺口</div>
+  </div>
+  <div class="mat reveal">
+    <div class="lv">LEVEL 3<span>ANALYZE · 分析</span></div>
+    <div class="caps"><span class="chip t">Trend</span><span class="chip t">Comparison</span><span class="chip t">Segmentation</span><span class="chip t">Attribution</span><span class="chip t">Driver analysis</span><span class="chip t">Analytical reasoning</span><span class="chip t">Prediction</span><span class="chip t">Recommendation</span></div>
+    <div class="st y">POC 状态：部分验证</div>
+  </div>
+  <div class="mat reveal">
+    <div class="lv">LEVEL 4<span>TRUST · 信任</span></div>
+    <div class="caps"><span class="chip r">Accuracy</span><span class="chip r">Completeness</span><span class="chip r">Consistency</span><span class="chip r">Groundedness</span><span class="chip r">Traceability</span><span class="chip r">Output validation</span><span class="chip r">Evaluation framework</span><span class="chip r">Guardrails</span></div>
+    <div class="st r">POC 状态：发现重大能力缺口</div>
+  </div>
+  <div class="mat reveal">
+    <div class="lv">LEVEL 5<span>SCALE · 规模化</span></div>
+    <div class="caps"><span class="chip gy">Multi-domain</span><span class="chip gy">Reusable skills</span><span class="chip gy">Multi-agent / orchestration</span><span class="chip gy">Enterprise semantic layer</span><span class="chip gy">Governance</span><span class="chip gy">Security</span><span class="chip gy">Observability</span><span class="chip gy">Lifecycle</span></div>
+    <div class="st gy">POC 状态：尚未验证</div>
+  </div>
+
+  <div class="matline reveal">The next phase is about systematically moving from <span class="red">Answer → Understand → Analyze → Trust → Scale</span>, not jumping straight to Level 5.</div>
+</section>
+
+<!-- ============ 09 RESPONSE ============ -->
+<section id="response">
+  <div class="kicker">SECTION 09 · FUTURE OUTPUT / RESPONSE FRAMEWORK</div>
+  <h2 class="h2">What Should a Good AI Business Analysis Response Look Like?</h2>
+  <p class="sub">输出应该适配业务场景 — 不是把 AI 逼进固定的回答脚本，而是提供灵活的响应结构。</p>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>Structured enough to ensure quality. Flexible enough to preserve AI reasoning. 结构保证质量，灵活保留推理，绝不强制每一题都 Answer → Chart → Recommendation。</div>
+
+  <div style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:15px 18px; box-shadow:var(--shadow);">
+    <div style="font-size:11.5px; font-weight:800; letter-spacing:1px; color:var(--grey);">CORE RESPONSE BLOCKS · 核心响应模块</div>
+    <div class="blocks">
+      <div class="b">1 ANSWER<small>直接回答</small></div>
+      <div class="b">2 EVIDENCE<small>关键数据 / KPI / 图表</small></div>
+      <div class="b">3 INTERPRETATION<small>结果含义</small></div>
+      <div class="b">4 DRIVERS<small>为什么</small></div>
+      <div class="b" style="background:var(--amber-l); border-color:rgba(192,116,10,.35); color:var(--amber);">5 OUTLOOK<small>下一步（相关时）</small></div>
+      <div class="b" style="background:var(--amber-l); border-color:rgba(192,116,10,.35); color:var(--amber);">6 RECOMMENDATION<small>建议（相关时）</small></div>
+      <div class="b" style="background:var(--teal-l); border-color:rgba(15,136,128,.35); color:var(--teal);">7 NEXT EXPLORATION<small>建议追问</small></div>
+    </div>
+  </div>
+
+  <div class="scgrid">
+    <div class="scbox reveal"><h5>MONITOR · 监控 <i>What happened?</i></h5>
+      <div class="pipe"><span class="p">Question</span><span class="ar">→</span><span class="p">KPI Summary</span><span class="ar">→</span><span class="p">Trend</span><span class="ar">→</span><span class="p hi">Key Exception</span></div>
+    </div>
+    <div class="scbox reveal"><h5>EXPLORE · 探索 <i>What and where?</i></h5>
+      <div class="pipe"><span class="p">Question</span><span class="ar">→</span><span class="p">Breakdown</span><span class="ar">→</span><span class="p">Ranking / Segmentation</span><span class="ar">→</span><span class="p hi">Key Observation</span></div>
+    </div>
+    <div class="scbox reveal"><h5>COMPARE · 对比 <i>What is different?</i></h5>
+      <div class="pipe"><span class="p">Question</span><span class="ar">→</span><span class="p">Side-by-side Comparison</span><span class="ar">→</span><span class="p">Difference</span><span class="ar">→</span><span class="p hi">Key Driver</span></div>
+    </div>
+    <div class="scbox reveal"><h5>DIAGNOSE · 诊断 <i>Why?</i></h5>
+      <div class="pipe"><span class="p">Question</span><span class="ar">→</span><span class="p">Problem Definition</span><span class="ar">→</span><span class="p">Driver Analysis</span><span class="ar">→</span><span class="p">Evidence</span><span class="ar">→</span><span class="p hi">Explanation</span></div>
+    </div>
+    <div class="scbox reveal"><h5>PREDICT · 预测 <i>What may happen?</i></h5>
+      <div class="pipe"><span class="p">Question</span><span class="ar">→</span><span class="p">Historical Pattern</span><span class="ar">→</span><span class="p">Forecast</span><span class="ar">→</span><span class="p hi">Confidence / Assumptions</span><span class="ar">→</span><span class="p hi">Key Risks</span></div>
+    </div>
+    <div class="scbox reveal"><h5>RECOMMEND · 建议 <i>What should we do?</i></h5>
+      <div class="pipe"><span class="p">Question</span><span class="ar">→</span><span class="p">Situation</span><span class="ar">→</span><span class="p">Evidence</span><span class="ar">→</span><span class="p">Options</span><span class="ar">→</span><span class="p hi">Recommended Actions</span><span class="ar">→</span><span class="p hi">Assumptions / Risks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 GUARDRAILS ============ -->
+<section id="guardrails">
+  <div class="kicker">SECTION 10 · GUARDRAILS</div>
+  <h2 class="h2">What Should AI Answer — and What Should It Not?</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>Not every question deserves an answer. 好的企业 AI 知道何时回答、何时澄清、何时执行、何时拒绝。</div>
+
+  <div class="zones">
+    <div class="zone g reveal">
+      <div class="hd">GREEN · IN SCOPE 范围内</div>
+      <div class="bd"><p>用户权限内的企业数据：</p>
+        <span class="chip g">KPI questions</span><span class="chip g">Data retrieval</span><span class="chip g">Business analysis</span>
+        <span class="chip g">Trend / comparison</span><span class="chip g">Prediction</span><span class="chip g">Evidence-based recommendation</span>
+      </div>
+    </div>
+    <div class="zone y reveal">
+      <div class="hd">YELLOW · CONDITIONAL 有条件</div>
+      <div class="bd"><p>需明确来源与免责声明后允许：</p>
+        <span class="chip y">External market information</span><span class="chip y">Industry benchmarks</span>
+        <span class="chip y">Public company information</span><span class="chip y">Market trends</span><span class="chip y">General business knowledge</span>
+      </div>
+    </div>
+    <div class="zone r reveal">
+      <div class="hd">RED · OUT OF SCOPE 范围外</div>
+      <div class="bd"><p>AI 应拒绝或引导：</p>
+        <span class="chip r">数据超出用户权限</span><span class="chip r">敏感个人数据</span><span class="chip r">与业务无关的政治内容</span>
+        <span class="chip r">无依据的结论</span><span class="chip r">超出业务范围的问题</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 GROUNDING ============ -->
+<section id="grounding">
+  <div class="kicker">SECTION 11 · GROUNDING</div>
+  <h2 class="h2">Enterprise Data + External Intelligence</h2>
+  <p class="sub">两个信息来源（内部和外部），共同构成更好的业务上下文。</p>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>内部事实 + 外部情报 = 更好的业务上下文 — 这是 AI 超越“内部数据聊天机器人”的关键。</div>
+
+  <div class="gtwo">
+    <div class="gpane b reveal">
+      <h4>INTERNAL GROUNDING · 内部信息接入</h4>
+      <div class="wh">Enterprise Data · 企业内部数据</div>
+      <span class="chip b">Structured data</span><span class="chip b">KPIs</span><span class="chip b">Business glossary</span>
+      <span class="chip b">Semantic layer</span><span class="chip b">Master data</span><span class="chip b">Documents</span>
+      <span class="chip b">Policies</span><span class="chip b">Knowledge base</span>
+    </div>
+    <div class="gpane y reveal">
+      <h4>EXTERNAL GROUNDING · 外部信息接入</h4>
+      <div class="wh">Market Intelligence · 市场情报</div>
+      <span class="chip y">Industry trends</span><span class="chip y">Public information</span><span class="chip y">Competitor information</span>
+      <span class="chip y">Market reports</span><span class="chip y">External benchmarks</span>
+    </div>
+  </div>
+
+  <div class="eq reveal">
+    <div class="l">AI-EMPOWERED BUSINESS ANALYSIS · 如何结合</div>
+    <div class="eqrow">
+      <span class="t">What happened inside the business?</span><span class="ar">+</span>
+      <span class="t">What is happening outside?</span><span class="ar">=</span>
+      <span class="t" style="color:var(--red);">Better business context · 更好的业务上下文</span>
+    </div>
+  </div>
+
+  <div class="examp">
+    <div class="e i reveal"><b>INTERNAL · 内部</b>Sales of Brand A declined by 12%<br><span style="color:var(--grey);">A 品牌销售额下降 12%</span></div>
+    <div class="e o reveal"><b>EXTERNAL · 外部</b>Category demand declined by 8%<br><span style="color:var(--grey);">品类需求下降 8%</span></div>
+    <div class="e r reveal"><b>AI ANALYSIS · AI 分析</b>Brand A underperformed the category by ~4 percentage points.<br><span style="color:var(--grey);">A 品牌跑输品类约 4 个百分点</span></div>
+  </div>
+</section>
+
+<!-- ============ 12 FOUNDATION ============ -->
+<section id="foundation">
+  <div class="kicker">SECTION 12 · TARGET FOUNDATION</div>
+  <h2 class="h2">What Foundation Is Required?</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>The target foundation is the direction. 目标是方向 — 能力应根据<b>已验证的业务需求逐步建设</b>，而不是“一次全部建完”。</div>
+
+  <div class="lay">
+    <div class="row l1"><div class="name">BUSINESS EXPERIENCE<br>业务体验</div><div class="chips">
+      <span class="chip t">Natural language interaction</span><span class="chip t">Analysis experience</span><span class="chip t">Visualization</span><span class="chip t">Reports</span><span class="chip t">Follow-up exploration</span></div></div>
+    <div class="row l2"><div class="name">AI ANALYTICS LAYER<br>AI 分析层</div><div class="chips">
+      <span class="chip b">Agent / Orchestration</span><span class="chip b">Clarification</span><span class="chip b">Analytical reasoning</span><span class="chip b">Retrieval</span><span class="chip b">Query generation</span><span class="chip b">Prediction</span><span class="chip b">Recommendation</span><span class="chip b">Skills</span></div></div>
+    <div class="row l3"><div class="name">TRUST &amp; CONTROL<br>信任与控制层</div><div class="chips">
+      <span class="chip y">Guardrails</span><span class="chip y">Grounding</span><span class="chip y">Evaluation</span><span class="chip y">Traceability</span><span class="chip y">Observability</span><span class="chip y">Policy management</span></div></div>
+    <div class="row l4"><div class="name">SEMANTIC LAYER<br>语义层</div><div class="chips">
+      <span class="chip gy">Business glossary</span><span class="chip gy">Metrics</span><span class="chip gy">Dimensions</span><span class="chip gy">Entities</span><span class="chip gy">Relationships</span><span class="chip gy">Hierarchy</span><span class="chip gy">Time definitions</span></div></div>
+    <div class="row l5"><div class="name">DATA FOUNDATION<br>数据基础</div><div class="chips">
+      <span class="chip gy">Data products</span><span class="chip gy">Master data</span><span class="chip gy">Metadata</span><span class="chip gy">Data quality</span><span class="chip gy">Data access</span><span class="chip gy">Structured / Unstructured</span></div></div>
+  </div>
+  <div class="gox">
+    <div class="row"><div class="name">CROSS-CUTTING GOVERNANCE<br>贯穿式治理</div><div class="chips">
+      <span class="chip r">Security</span><span class="chip r">Permissions</span><span class="chip r">Privacy</span><span class="chip r">Compliance</span><span class="chip r">Lifecycle</span><span class="chip r">Cost</span></div></div>
+  </div>
+
+  <div class="fnote"><b>渐进建设原则：</b>不要把这一页理解成“一次建完的巨大架构”。目标基础是方向，能力应根据已验证的业务需求逐层补充。</div>
+</section>
+
+<!-- ============ 13 ROADMAP ============ -->
+<section id="roadmap">
+  <div class="kicker">SECTION 13 · ROADMAP</div>
+  <h2 class="h2">Recommended Evolution Path · 推荐演进路径</h2>
+  <div class="takeaway reveal"><span class="x">TAKEAWAY · 结论先行</span>先证明方向，再稳定能力，然后形成可复用的能力基础，最后跨域规模化 — 每个阶段都有明确的成功标准。</div>
+
+  <div class="r4">
+    <div class="ph p0 reveal">
+      <div class="hd"><div class="no">PHASE 0</div><h3>POC<small>LEARN · 学习</small></h3></div>
+      <div class="bd">
+        <div class="obj">目标：验证可行性，暴露能力缺口</div>
+        <div class="lbl">OUTPUTS · 产出</div>
+        Business scenarios · Test results · POC findings · Capability assessment · Root cause analysis
+        <div class="out">DECISION：<span style="color:var(--g);">方向是否值得继续？</span></div>
+      </div>
+    </div>
+    <div class="ph p1 reveal">
+      <div class="hd"><div class="no">PHASE 1</div><h3>AI-empowered Business Analysis MVP<small>STABILIZE · 稳定</small></h3></div>
+      <div class="bd">
+        <div class="obj">聚焦优先业务场景，做到可重复、可靠</div>
+        <div class="lbl">FOCUS · 重点</div>
+        Systematic <span class="chip b">Scenario</span><span class="chip b">Semantic definitions</span><span class="chip b">Clarification framework</span><span class="chip b">Reliable retrieval</span><span class="chip b">Basic reasoning</span><span class="chip b">Evaluation</span><span class="chip b">Traceability</span>
+        <div class="out">SUCCESS：<span style="color:var(--red);">在优先场景上表现可重复、可靠</span></div>
+      </div>
+    </div>
+    <div class="ph p2 reveal">
+      <div class="hd"><div class="no">PHASE 2</div><h3>Foundation 1.0<small>REUSE · 复用</small></h3></div>
+      <div class="bd">
+        <div class="obj">让能力可以跨场景复用</div>
+        <div class="lbl">FOCUS · 重点</div>
+        Accumulate <span class="chip b">Semantic layer</span><span class="chip b">Reusable analytical skills</span><span class="chip b">Policy framework</span><span class="chip b">Guardrails</span><span class="chip b">Grounding</span><span class="chip b">Observability</span><span class="chip b">Governance</span>
+        <div class="out">SUCCESS：<span style="color:var(--blue);">新场景无需从零重建</span></div>
+      </div>
+    </div>
+    <div class="ph p3 reveal">
+      <div class="hd"><div class="no">PHASE 3</div><h3>SCALE<small>EXPAND · 扩展</small></h3></div>
+      <div class="bd">
+        <div class="obj">跨业务域规模化的企业能力</div>
+        <div class="lbl">FOCUS · 重点</div>
+        Globally <span class="chip gy">Sales</span><span class="chip gy">Marketing</span><span class="chip gy">Inventory</span><span class="chip gy">POS</span><span class="chip gy">Customer</span><span class="chip gy">External intelligence</span><span class="chip gy">Advanced agents</span><span class="chip gy">Business actions</span>
+        <div class="out">SUCCESS：<span style="color:var(--g);">可复用的企业级 AI 分析能力</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 DECISION ============ -->
+<section class="decision" id="decision">
+  <div class="kicker">SECTION 14 · WHAT WE RECOMMEND NOW</div>
+  <h2>What We Recommend Now · 现在的建议</h2>
+
+  <div class="recs">
+    <div class="rec reveal"><div class="no">RECOMMENDATION 1</div><h4>不要只用“答对率”评估成败</h4><p>改为评估：<b>Business Value × AI Reliability × Foundation Readiness</b>。业务价值决定方向，可靠性决定敢不敢用，基础就绪度决定能不能规模化。</p></div>
+    <div class="rec reveal"><div class="no">RECOMMENDATION 2</div><h4>停止无限的个案式提示词调优</h4><p>用 POC 失败识别可复用的能力缺口，并把缺口转化为平台建设需求，而不是逐题打补丁。</p></div>
+    <div class="rec reveal"><div class="no">RECOMMENDATION 3</div><h4>不要直接投建全量 AI Foundation</h4><p>推荐路径：<b>POC → AI-empowered Business Analysis MVP → Foundation 1.0 → Enterprise Scale</b>，逐阶段验证、逐阶段投入。</p></div>
+    <div class="rec reveal"><div class="no">RECOMMENDATION 4</div><h4>下一阶段优先级</h4><p>先做 P0（评估框架、语义/指标、澄清框架、可追溯、输出完整性、优先场景验证），再 P1，后 P2。</p></div>
+  </div>
+
+  <div class="prio">
+    <div class="box b0 reveal"><b>P0 · 必须先做</b>
+      <p>Evaluation framework · Semantic / metric definitions · Clarification framework · Data-to-answer traceability · Output integrity · Priority scenario validation</p></div>
+    <div class="box b1 reveal"><b>P1 · 然后做</b>
+      <p>Reusable analytical skills · Prediction · Recommendation · External grounding · Knowledge / RAG · Multi-domain expansion</p></div>
+    <div class="box b2 reveal"><b>P2 · 再下一步</b>
+      <p>Action / workflow automation · Enterprise-scale agents · Broad domain scaling</p></div>
+  </div>
+
+  <div class="punch reveal">
+    <p>本次 POC 已经证明：<b>AI 可以成为业务用户获取和分析数据的新入口</b>。但企业真正需要建设的不是一个越来越会回答问题的 Agent，而是一套能够<b>理解业务、完成分析、保证结果可信，并可以跨业务场景复用和规模化</b>的 AI-empowered Business Analysis Capability。</p>
+    <p style="margin-top:12px;">因此下一阶段<b>不建议继续无限优化单个 Case，也不建议直接投入全量 AI Foundation</b>，而是先围绕优先业务场景建设 AI-empowered Business Analysis MVP，逐步补齐 Semantic、Reliability、Evaluation、Governance 与 Reusable Platform 能力。</p>
+    <div class="c">POC 的价值不是“把问题修到答对”，而是“发现能力缺口，并把这些缺口转化成下一阶段的平台建设需求”。</div>
+  </div>
+
+  <div class="final reveal">
+    <div class="t">We have proven that AI can <span class="red">answer</span>.<br>
+    The next phase is to prove that AI can <span class="red">understand, analyze, be trusted and scale</span>.</div>
+    <div class="c">POC 已初步证明 AI 可以回答。下一阶段需要证明 AI 能够真正理解业务、完成分析、值得信赖，并能够规模化。</div>
+  </div>
+</section>
+
+<footer>
+  <div>AI-empowered Business Analysis · Executive Story — POC Learnings, Capability Roadmap &amp; Scale-up Strategy</div>
+  <div>从“问数据”到“用数据做更好的业务决策”</div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var links=nav.querySelectorAll('a');
+  var progress=document.getElementById('progress');
+  var ids=[];
+  links.forEach(function(a){ ids.push(a.getAttribute('href').slice(1)); });
+  var sections=ids.map(function(id){ return document.getElementById(id); });
+
+  function onScroll(){
+    var y=window.scrollY;
+    var doc=document.documentElement;
+    var total=doc.scrollHeight-doc.clientHeight;
+    progress.style.width=(total>0? (y/total*100):0)+'%';
+  }
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('active'); });
+        var i=sections.indexOf(e.target);
+        var match=sections[i+1] && sections[i+1].getBoundingClientRect().top < 120 ? links[i+1] : links[i];
+        if(match) match.classList.add('active');
+        else if(links[i]) links[i].classList.add('active');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px',threshold:0});
+
+  sections.forEach(function(s){ if(s) io.observe(s); });
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  links.forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(el){ ev.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+
+  var rev=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); } });
+  },{threshold:0.06});
+  document.querySelectorAll('.reveal').forEach(function(el){ rev.observe(el); });
+})();
+</script>
+</body>
+</html>
